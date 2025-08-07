@@ -3,85 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WOW Classic Page</title>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Playfair+Display&display=swap" rel="stylesheet">
+  <title>Sea Bloom | Daily Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Lato&display=swap" rel="stylesheet">
   <style>
+    /* Background and Base */
     body {
       margin: 0;
       padding: 0;
-      height: 100vh;
-      background: linear-gradient(to right, #3AAFA9, #2B7A78); /* sea green to sea blue */
-      background-image: url('https://www.transparenttextures.com/patterns/floral.png');
-      background-repeat: repeat;
-      background-size: auto;
-      font-family: 'Open Sans', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      font-family: 'Lato', sans-serif;
+      background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
     }
 
-    .container {
-      background: rgba(255, 255, 255, 0.85);
-      padding: 40px;
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.88);
+      padding: 60px 40px;
+      max-width: 900px;
+      margin: 60px auto;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      max-width: 700px;
-      width: 90%;
-      text-align: center;
-      backdrop-filter: blur(5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
     }
 
     h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Cormorant Garamond', serif;
       font-size: 3em;
-      color: #17252A;
+      color: #013A63;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .note-date {
+      text-align: center;
+      font-size: 1.2em;
+      color: #006D77;
+      margin-bottom: 20px;
+    }
+
+    .notes-section {
+      margin-top: 20px;
+    }
+
+    .note {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .note:hover {
+      transform: scale(1.02);
+    }
+
+    .note-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5em;
+      color: #014F86;
       margin-bottom: 10px;
     }
 
-    h2 {
-      font-size: 1.4em;
-      color: #3AAFA9;
-      margin-bottom: 25px;
+    .note-content {
+      font-size: 1.1em;
+      color: #333;
+      line-height: 1.6;
     }
 
-    p {
-      font-size: 1.1em;
-      color: #222;
-      line-height: 1.7;
+    .add-note-btn {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 25px;
+      background-color: #2C7DA0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .add-note-btn:hover {
+      background-color: #014F86;
     }
 
     footer {
-      margin-top: 30px;
+      text-align: center;
+      margin-top: 40px;
       font-size: 0.9em;
       color: #555;
     }
 
+    /* Animated floating flowers */
+    .flower {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: url('https://www.pngall.com/wp-content/uploads/5/Pink-Flower-PNG-Image.png') no-repeat center center;
+      background-size: contain;
+      animation: floatFlower 30s linear infinite;
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    @keyframes floatFlower {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        left: 0%;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        left: 100%;
+      }
+    }
+
+    /* Responsive */
     @media (max-width: 768px) {
-      .container {
-        padding: 20px;
+      .overlay {
+        padding: 30px 20px;
       }
 
       h1 {
-        font-size: 2.2em;
+        font-size: 2em;
       }
 
-      h2 {
-        font-size: 1.2em;
+      .note-title {
+        font-size: 1.3em;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Welcome to My Classic Page</h1>
-    <h2>Elegance with Sea Breeze & Floral Touch 🌸</h2>
-    <p>
-      This page blends the calm of the sea with the beauty of flowers. Perfectly designed to impress and relax, it’s your go-to classic layout with a modern twist.
-    </p>
+
+  <!-- Floating Flowers (Animated) -->
+  <div class="flower" style="top: 80%; left: 10%; animation-delay: 0s;"></div>
+  <div class="flower" style="top: 90%; left: 50%; animation-delay: 10s;"></div>
+  <div class="flower" style="top: 95%; left: 80%; animation-delay: 20s;"></div>
+
+  <div class="overlay">
+    <h1>🌊 Sea Bloom Daily Notes 🌸</h1>
+    <div class="note-date">
+      Thursday, August 7, 2025
+    </div>
+
+    <div class="notes-section">
+      <div class="note">
+        <div class="note-title">Morning Reflection</div>
+        <div class="note-content">
+          Today began with a gentle breeze and warm tea. I reflected on my goals and set an intention to be mindful and calm.
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="note-title">Afternoon Goals</div>
+        <div class="note-content">
+          - Complete project update<br>
+          - Read one chapter from the book<br>
+          - Walk for 20 minutes under the trees
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="note-title">Evening Thoughts</div>
+        <div class="note-content">
+          Grateful for the small wins today. The flower animation on this page reminds me of nature’s rhythm—slow and beautiful.
+        </div>
+      </div>
+    </div>
+
+    <button class="add-note-btn">➕ Add New Note</button>
 
     <footer>
-      &copy; 2025 Designed with 💐 by You
+      &copy; 2025 Sea Bloom — Designed with 🌸 and 🌊 by You
     </footer>
   </div>
+
 </body>
 </html>
